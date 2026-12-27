@@ -1,236 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>وعد رسمي</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: radial-gradient(circle at top, #1b2f45 0%, #101722 60%, #090d14 100%);
-      color: #f4f7fc;
-      font-family: "Tajawal", sans-serif;
-      overflow: hidden;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 400px;
-      background: rgba(21, 31, 46, 0.95);
-      border: 1px solid rgba(114, 198, 255, 0.35);
-      border-top: 3px solid #72c6ff;
-      border-radius: 26px;
-      padding: 28px 20px;
-      text-align: center;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 6px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(114, 198, 255, 0.5);
-      color: #72c6ff;
-      font-size: 13px;
-      margin-bottom: 14px;
-    }
-
-    .emoji {
-      font-size: 58px;
-      margin-bottom: 10px;
-      display: inline-block;
-    }
-
-    h1 {
-      font-size: 25px;
-      line-height: 1.5;
-      margin-bottom: 10px;
-    }
-
-    .hint {
-      min-height: 26px;
-      font-size: 14px;
-      color: #c8d6e8;
-      margin-bottom: 18px;
-    }
-
-    .arena {
-      position: relative;
-      width: 100%;
-      height: 190px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px dashed rgba(255, 255, 255, 0.14);
-      overflow: hidden;
-    }
-
-    .btn {
-      position: absolute;
-      border: none;
-      border-radius: 999px;
-      font-family: "Tajawal", sans-serif;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.2s ease, left 0.18s ease, top 0.18s ease;
-    }
-
-    #yesBtn {
-      left: 50%;
-      top: 32px;
-      transform: translateX(-50%) scale(1);
-      padding: 13px 32px;
-      background: linear-gradient(135deg, #27c281, #16935f);
-      color: #ffffff;
-      font-size: 17px;
-      z-index: 2;
-      box-shadow: 0 10px 24px rgba(39, 194, 129, 0.35);
-    }
-
-    #noBtn {
-      left: 50%;
-      top: 112px;
-      transform: translateX(-50%);
-      padding: 11px 28px;
-      background: linear-gradient(135deg, #e04f7b, #a82450);
-      color: #ffffff;
-      font-size: 16px;
-      z-index: 3;
-    }
-
-    .result {
-      display: none;
-      margin-top: 18px;
-      padding: 18px 14px;
-      border-radius: 18px;
-      background: rgba(39, 194, 129, 0.12);
-      border: 1px solid rgba(39, 194, 129, 0.5);
-      animation: pop 0.4s ease forwards;
-    }
-
-    .result.show {
-      display: block;
-    }
-
-    @keyframes pop {
-      from {
-        opacity: 0;
-        transform: scale(0.9);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    .result h2 {
-      font-size: 24px;
-      color: #5ef0b2;
-      margin-bottom: 6px;
-    }
-
-    .result p {
-      font-size: 15px;
-      line-height: 1.7;
-      color: #eef5fc;
-    }
-
-    .counter {
-      margin-top: 10px;
-      font-size: 13px;
-      color: #72c6ff;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b1d">
+  <meta name="description" content="اختبار شخصية الأصدقاء — اكتشف أي شخصية تشبهك!">
+  <title>مَن أنت بين أصدقائك؟ ✦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="card">
-    <div class="badge">عقد صداقة • بند عاجل</div>
-    <div class="emoji" id="emoji">📩</div>
-    <h1 id="question">توعدني ترد على الميساجات في وقتها وما تختفيش؟</h1>
-    <p class="hint" id="hint">بلا ما دير "شفتها ونسيت نرد"...</p>
+  <div class="aurora"></div><div class="stars" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="الرئيسية"><span class="brand-mark">✦</span> FRIENDS<span>VERSE</span></a>
+    <button class="sound-toggle" id="soundToggle" aria-label="تشغيل أو إيقاف المؤثرات الصوتية">♫ <span>الصوت</span></button>
+  </header>
 
-    <div class="arena" id="arena">
-      <button class="btn" id="yesBtn" type="button">إيه نوعدك</button>
-      <button class="btn" id="noBtn" type="button">لا</button>
-    </div>
+  <main class="shell">
+    <section class="hero" id="intro">
+      <div class="eyebrow"><span class="pulse"></span> اختبار ممتع بين الأصدقاء</div>
+      <h1>مَن أنت<br><span class="gradient-text">بين أصدقائك؟</span></h1>
+      <p class="hero-copy">10 أسئلة سريعة تكشف جانباً من شخصيتك. أجب بعفوية، ودع النتيجة تفاجئك!</p>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="planet">✦</div><span class="float f1">✧</span><span class="float f2">✦</span><span class="float f3">✳</span>
+      </div>
+      <div class="feature-row"><span>✦ 10 أسئلة</span><span>◈ 6 شخصيات</span><span>↗ شارك نتيجتك</span></div>
+      <button class="primary-btn" id="startBtn">اكتشف شخصيتك <span>←</span></button>
+      <p class="tiny-note">للتسلية فقط — لا توجد إجابات صحيحة أو خاطئة.</p>
+    </section>
 
-    <div class="result" id="result">
-      <h2>تم توقيع الوعد رسمياً! 🤝</h2>
-      <p>دير كابتير وابعتها في الإنستا، المرة الجاية كي تتأخر في الرد نبعثلك هاد الكابتير.</p>
-      <div class="counter" id="counter"></div>
-    </div>
+    <section class="quiz hidden" id="quiz">
+      <div class="quiz-head"><span class="eyebrow">رحلة اكتشافك</span><span class="counter" id="counter">01 / 10</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+      <div class="question-card">
+        <div class="q-symbol" id="qSymbol">✧</div>
+        <h2 id="question">السؤال يظهر هنا</h2>
+        <p class="sub-question">اختر الإجابة الأقرب إليك</p>
+        <div class="answers" id="answers"></div>
+      </div>
+      <div class="quiz-footer"><button class="back-btn" id="backBtn" disabled>→ السابق</button><span>خذ وقتك، لا تستعجل</span></div>
+    </section>
+
+    <section class="result hidden" id="result">
+      <div class="result-top"><span class="eyebrow">اكتمل تحليل شخصيتك</span><div class="confetti" aria-hidden="true">✦　✧　✦</div></div>
+      <div class="result-card">
+        <div class="result-icon" id="resultIcon">🌟</div>
+        <p class="result-label">شخصيتك هي</p>
+        <h2 id="resultName">الشخصية</h2>
+        <p id="resultDesc" class="result-desc"></p>
+        <div class="traits" id="traits"></div>
+        <div class="score-wrap"><div><span>مؤشر شخصيتك</span><strong id="score">92%</strong></div><div class="score-track"><i id="scoreBar"></i></div></div>
+      </div>
+      <p class="share-hint">هل توافقك النتيجة؟ شاركها مع أصدقائك واكتشفوا شخصياتهم!</p>
+      <div class="result-actions"><button class="primary-btn" id="shareBtn">شارك نتيجتي ↗</button><button class="secondary-btn" id="retryBtn">أعد الاختبار ↻</button></div>
+      <p class="tiny-note" id="shareStatus" aria-live="polite"></p>
+    </section>
+    <footer>صُنع بحب للأصدقاء <span>✦</span> FRIENDSVERSE</footer>
   </main>
-
-  <script>
-    const arena = document.getElementById("arena");
-    const yesBtn = document.getElementById("yesBtn");
-    const noBtn = document.getElementById("noBtn");
-    const hint = document.getElementById("hint");
-    const emoji = document.getElementById("emoji");
-    const result = document.getElementById("result");
-    const counter = document.getElementById("counter");
-
-    const messages = [
-      "حتى هنا حاب تدير Vu وتهرب؟ 😂",
-      "زر لا راه مقطوع عليه الريزو",
-      "ما تقوليش كنت راقد والستوري تاعك شاعلة",
-      "زيد حاول، بالك تلحقو",
-      "صايي اضغط إيه وكون قد الوعد!"
-    ];
-
-    let escapes = 0;
-    let yesScale = 1;
-
-    function moveNoButton(event) {
-      if (event) {
-        event.preventDefault();
-      }
-      escapes += 1;
-
-      const maxX = arena.clientWidth - noBtn.offsetWidth - 14;
-      const maxY = arena.clientHeight - noBtn.offsetHeight - 14;
-
-      const randomX = Math.max(10, Math.floor(Math.random() * maxX));
-      const randomY = Math.max(10, Math.floor(Math.random() * maxY));
-
-      noBtn.style.transform = "none";
-      noBtn.style.left = randomX + "px";
-      noBtn.style.top = randomY + "px";
-
-      yesScale = Math.min(1.42, yesScale + 0.08);
-      yesBtn.style.transform = `translateX(-50%) scale(${yesScale})`;
-
-      hint.textContent = messages[(escapes - 1) % messages.length];
-      emoji.textContent = escapes % 2 === 0 ? "👀" : "🏃";
-    }
-
-    noBtn.addEventListener("pointerenter", moveNoButton);
-    noBtn.addEventListener("touchstart", moveNoButton, { passive: false });
-    noBtn.addEventListener("click", moveNoButton);
-
-    yesBtn.addEventListener("click", () => {
-      arena.style.display = "none";
-      hint.textContent = "تم حفظ الوعد بنجاح ✅";
-      emoji.textContent = "🎉";
-      result.classList.add("show");
-      counter.textContent =
-        escapes === 0
-          ? "وعدت من أول ثانية، يعطيك الصحة!"
-          : `حاولت تهرب من الوعد ${escapes} مرات قبل ما توافق!`;
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
