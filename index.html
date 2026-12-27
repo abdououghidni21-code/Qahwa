@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>سؤال مهم بزاف</title>
+  <title>وعد رسمي</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -21,8 +21,8 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at top, #291c3a 0%, #13101a 60%, #0b0910 100%);
-      color: #f6f1fc;
+      background: radial-gradient(circle at top, #1b2f45 0%, #101722 60%, #090d14 100%);
+      color: #f4f7fc;
       font-family: "Tajawal", sans-serif;
       overflow: hidden;
     }
@@ -30,9 +30,9 @@
     .card {
       width: 100%;
       max-width: 400px;
-      background: rgba(31, 24, 43, 0.95);
-      border: 1px solid rgba(245, 196, 105, 0.35);
-      border-top: 3px solid #f5c469;
+      background: rgba(21, 31, 46, 0.95);
+      border: 1px solid rgba(114, 198, 255, 0.35);
+      border-top: 3px solid #72c6ff;
       border-radius: 26px;
       padding: 28px 20px;
       text-align: center;
@@ -43,8 +43,8 @@
       display: inline-block;
       padding: 6px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(245, 196, 105, 0.5);
-      color: #f5c469;
+      border: 1px solid rgba(114, 198, 255, 0.5);
+      color: #72c6ff;
       font-size: 13px;
       margin-bottom: 14px;
     }
@@ -56,15 +56,15 @@
     }
 
     h1 {
-      font-size: 26px;
-      line-height: 1.45;
+      font-size: 25px;
+      line-height: 1.5;
       margin-bottom: 10px;
     }
 
     .hint {
       min-height: 26px;
       font-size: 14px;
-      color: #d9cde6;
+      color: #c8d6e8;
       margin-bottom: 18px;
     }
 
@@ -145,31 +145,31 @@
     .result p {
       font-size: 15px;
       line-height: 1.7;
-      color: #f3eef9;
+      color: #eef5fc;
     }
 
     .counter {
       margin-top: 10px;
       font-size: 13px;
-      color: #f5c469;
+      color: #72c6ff;
     }
   </style>
 </head>
 <body>
   <main class="card">
-    <div class="badge">سؤال رسمي • بدون هروب</div>
-    <div class="emoji" id="emoji">☕</div>
-    <h1 id="question">تخلّص علينا القهوة اليوم؟</h1>
-    <p class="hint" id="hint">جاوب بصراحة، الخيارين قدامك...</p>
+    <div class="badge">عقد صداقة • بند عاجل</div>
+    <div class="emoji" id="emoji">📩</div>
+    <h1 id="question">توعدني ترد على الميساجات في وقتها وما تختفيش؟</h1>
+    <p class="hint" id="hint">بلا ما دير "شفتها ونسيت نرد"...</p>
 
     <div class="arena" id="arena">
-      <button class="btn" id="yesBtn" type="button">إيه أكيد</button>
+      <button class="btn" id="yesBtn" type="button">إيه نوعدك</button>
       <button class="btn" id="noBtn" type="button">لا</button>
     </div>
 
     <div class="result" id="result">
-      <h2>صحيت يا صاحبي! 😎</h2>
-      <p>الكلمة خرجت منك رسمياً، دير كابتير وابعتها في القروب باش تكون حجة عليك.</p>
+      <h2>تم توقيع الوعد رسمياً! 🤝</h2>
+      <p>دير كابتير وابعتها في الإنستا، المرة الجاية كي تتأخر في الرد نبعثلك هاد الكابتير.</p>
       <div class="counter" id="counter"></div>
     </div>
   </main>
@@ -184,11 +184,11 @@
     const counter = document.getElementById("counter");
 
     const messages = [
-      "وين راك رايح؟ غير اضغط إيه 😂",
-      "زر لا راه في عطلة اليوم",
-      "ما تعيّيش روحك، القهوة راهي عليك",
-      "زيد حاول، بالك تحكمو",
-      "صايي استسلم وخلّص علينا القهوة!"
+      "حتى هنا حاب تدير Vu وتهرب؟ 😂",
+      "زر لا راه مقطوع عليه الريزو",
+      "ما تقوليش كنت راقد والستوري تاعك شاعلة",
+      "زيد حاول، بالك تلحقو",
+      "صايي اضغط إيه وكون قد الوعد!"
     ];
 
     let escapes = 0;
@@ -214,7 +214,7 @@
       yesBtn.style.transform = `translateX(-50%) scale(${yesScale})`;
 
       hint.textContent = messages[(escapes - 1) % messages.length];
-      emoji.textContent = escapes % 2 === 0 ? "😏" : "🏃";
+      emoji.textContent = escapes % 2 === 0 ? "👀" : "🏃";
     }
 
     noBtn.addEventListener("pointerenter", moveNoButton);
@@ -223,13 +223,13 @@
 
     yesBtn.addEventListener("click", () => {
       arena.style.display = "none";
-      hint.textContent = "تم تسجيل الاعتراف بنجاح ✅";
+      hint.textContent = "تم حفظ الوعد بنجاح ✅";
       emoji.textContent = "🎉";
       result.classList.add("show");
       counter.textContent =
         escapes === 0
-          ? "وافقت من أول ثانية، راك كبير!"
-          : `حاولت تهرب من زر "لا" ${escapes} مرات قبل ما ترضى!`;
+          ? "وعدت من أول ثانية، يعطيك الصحة!"
+          : `حاولت تهرب من الوعد ${escapes} مرات قبل ما توافق!`;
     });
   </script>
 </body>
