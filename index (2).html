@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سؤال مهم بزاف</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #291c3a 0%, #13101a 60%, #0b0910 100%);
+      color: #f6f1fc;
+      font-family: "Tajawal", sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(31, 24, 43, 0.95);
+      border: 1px solid rgba(245, 196, 105, 0.35);
+      border-top: 3px solid #f5c469;
+      border-radius: 26px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 196, 105, 0.5);
+      color: #f5c469;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .emoji {
+      font-size: 58px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .hint {
+      min-height: 26px;
+      font-size: 14px;
+      color: #d9cde6;
+      margin-bottom: 18px;
+    }
+
+    .arena {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .btn {
+      position: absolute;
+      border: none;
+      border-radius: 999px;
+      font-family: "Tajawal", sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s ease, left 0.18s ease, top 0.18s ease;
+    }
+
+    #yesBtn {
+      left: 50%;
+      top: 32px;
+      transform: translateX(-50%) scale(1);
+      padding: 13px 32px;
+      background: linear-gradient(135deg, #27c281, #16935f);
+      color: #ffffff;
+      font-size: 17px;
+      z-index: 2;
+      box-shadow: 0 10px 24px rgba(39, 194, 129, 0.35);
+    }
+
+    #noBtn {
+      left: 50%;
+      top: 112px;
+      transform: translateX(-50%);
+      padding: 11px 28px;
+      background: linear-gradient(135deg, #e04f7b, #a82450);
+      color: #ffffff;
+      font-size: 16px;
+      z-index: 3;
+    }
+
+    .result {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 14px;
+      border-radius: 18px;
+      background: rgba(39, 194, 129, 0.12);
+      border: 1px solid rgba(39, 194, 129, 0.5);
+      animation: pop 0.4s ease forwards;
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .result h2 {
+      font-size: 24px;
+      color: #5ef0b2;
+      margin-bottom: 6px;
+    }
+
+    .result p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #f3eef9;
+    }
+
+    .counter {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #f5c469;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">سؤال رسمي • بدون هروب</div>
+    <div class="emoji" id="emoji">☕</div>
+    <h1 id="question">تخلّص علينا القهوة اليوم؟</h1>
+    <p class="hint" id="hint">جاوب بصراحة، الخيارين قدامك...</p>
+
+    <div class="arena" id="arena">
+      <button class="btn" id="yesBtn" type="button">إيه أكيد</button>
+      <button class="btn" id="noBtn" type="button">لا</button>
+    </div>
+
+    <div class="result" id="result">
+      <h2>صحيت يا صاحبي! 😎</h2>
+      <p>الكلمة خرجت منك رسمياً، دير كابتير وابعتها في القروب باش تكون حجة عليك.</p>
+      <div class="counter" id="counter"></div>
+    </div>
+  </main>
+
+  <script>
+    const arena = document.getElementById("arena");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const hint = document.getElementById("hint");
+    const emoji = document.getElementById("emoji");
+    const result = document.getElementById("result");
+    const counter = document.getElementById("counter");
+
+    const messages = [
+      "وين راك رايح؟ غير اضغط إيه 😂",
+      "زر لا راه في عطلة اليوم",
+      "ما تعيّيش روحك، القهوة راهي عليك",
+      "زيد حاول، بالك تحكمو",
+      "صايي استسلم وخلّص علينا القهوة!"
+    ];
+
+    let escapes = 0;
+    let yesScale = 1;
+
+    function moveNoButton(event) {
+      if (event) {
+        event.preventDefault();
+      }
+      escapes += 1;
+
+      const maxX = arena.clientWidth - noBtn.offsetWidth - 14;
+      const maxY = arena.clientHeight - noBtn.offsetHeight - 14;
+
+      const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+      const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+
+      noBtn.style.transform = "none";
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+
+      yesScale = Math.min(1.42, yesScale + 0.08);
+      yesBtn.style.transform = `translateX(-50%) scale(${yesScale})`;
+
+      hint.textContent = messages[(escapes - 1) % messages.length];
+      emoji.textContent = escapes % 2 === 0 ? "😏" : "🏃";
+    }
+
+    noBtn.addEventListener("pointerenter", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton, { passive: false });
+    noBtn.addEventListener("click", moveNoButton);
+
+    yesBtn.addEventListener("click", () => {
+      arena.style.display = "none";
+      hint.textContent = "تم تسجيل الاعتراف بنجاح ✅";
+      emoji.textContent = "🎉";
+      result.classList.add("show");
+      counter.textContent =
+        escapes === 0
+          ? "وافقت من أول ثانية، راك كبير!"
+          : `حاولت تهرب من زر "لا" ${escapes} مرات قبل ما ترضى!`;
+    });
+  </script>
+</body>
+</html>

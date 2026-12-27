@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b1d">
+  <meta name="description" content="اختبار شخصية الأصدقاء — اكتشف أي شخصية تشبهك!">
+  <title>مَن أنت بين أصدقائك؟ ✦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="aurora"></div><div class="stars" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="الرئيسية"><span class="brand-mark">✦</span> FRIENDS<span>VERSE</span></a>
+    <button class="sound-toggle" id="soundToggle" aria-label="تشغيل أو إيقاف المؤثرات الصوتية">♫ <span>الصوت</span></button>
+  </header>
+
+  <main class="shell">
+    <section class="hero" id="intro">
+      <div class="eyebrow"><span class="pulse"></span> اختبار ممتع بين الأصدقاء</div>
+      <h1>مَن أنت<br><span class="gradient-text">بين أصدقائك؟</span></h1>
+      <p class="hero-copy">10 أسئلة سريعة تكشف جانباً من شخصيتك. أجب بعفوية، ودع النتيجة تفاجئك!</p>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="planet">✦</div><span class="float f1">✧</span><span class="float f2">✦</span><span class="float f3">✳</span>
+      </div>
+      <div class="feature-row"><span>✦ 10 أسئلة</span><span>◈ 6 شخصيات</span><span>↗ شارك نتيجتك</span></div>
+      <button class="primary-btn" id="startBtn">اكتشف شخصيتك <span>←</span></button>
+      <p class="tiny-note">للتسلية فقط — لا توجد إجابات صحيحة أو خاطئة.</p>
+    </section>
+
+    <section class="quiz hidden" id="quiz">
+      <div class="quiz-head"><span class="eyebrow">رحلة اكتشافك</span><span class="counter" id="counter">01 / 10</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+      <div class="question-card">
+        <div class="q-symbol" id="qSymbol">✧</div>
+        <h2 id="question">السؤال يظهر هنا</h2>
+        <p class="sub-question">اختر الإجابة الأقرب إليك</p>
+        <div class="answers" id="answers"></div>
+      </div>
+      <div class="quiz-footer"><button class="back-btn" id="backBtn" disabled>→ السابق</button><span>خذ وقتك، لا تستعجل</span></div>
+    </section>
+
+    <section class="result hidden" id="result">
+      <div class="result-top"><span class="eyebrow">اكتمل تحليل شخصيتك</span><div class="confetti" aria-hidden="true">✦　✧　✦</div></div>
+      <div class="result-card">
+        <div class="result-icon" id="resultIcon">🌟</div>
+        <p class="result-label">شخصيتك هي</p>
+        <h2 id="resultName">الشخصية</h2>
+        <p id="resultDesc" class="result-desc"></p>
+        <div class="traits" id="traits"></div>
+        <div class="score-wrap"><div><span>مؤشر شخصيتك</span><strong id="score">92%</strong></div><div class="score-track"><i id="scoreBar"></i></div></div>
+      </div>
+      <p class="share-hint">هل توافقك النتيجة؟ شاركها مع أصدقائك واكتشفوا شخصياتهم!</p>
+      <div class="result-actions"><button class="primary-btn" id="shareBtn">شارك نتيجتي ↗</button><button class="secondary-btn" id="retryBtn">أعد الاختبار ↻</button></div>
+      <p class="tiny-note" id="shareStatus" aria-live="polite"></p>
+    </section>
+    <footer>صُنع بحب للأصدقاء <span>✦</span> FRIENDSVERSE</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
